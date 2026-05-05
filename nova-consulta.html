@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgendaClínica — Nova Consulta</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* ── Cabeçalho ────────────────────────────────── */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 20px; font-weight: bold; }
+        .logo span { color: #1a9e75; }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 24px;
+            font-size: 14px;
+        }
+
+        nav a.ativo { color: #1a9e75; font-weight: bold; }
+
+        /* ── Conteúdo ─────────────────────────────────── */
+        main {
+            max-width: 700px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        /* ── Breadcrumb ───────────────────────────────── */
+        .breadcrumb {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a { color: #1a9e75; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* ── Título da página ─────────────────────────── */
+        h1 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #333;
+        }
+
+        /* ── Card do formulário ───────────────────────── */
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        /* ── Seções dentro do card ────────────────────── */
+        .secao {
+            margin-bottom: 28px;
+        }
+
+        .secao-titulo {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1a9e75;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        /* ── Campos ───────────────────────────────────── */
+        .campo { margin-bottom: 16px; }
+
+        .linha-dupla { display: flex; gap: 16px; }
+        .linha-dupla .campo { flex: 1; }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #333;
+            background: #fff;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a9e75;
+        }
+
+        textarea { resize: vertical; min-height: 80px; }
+
+        /* ── Estados de validação ─────────────────────── */
+        input.erro, select.erro, textarea.erro { border-color: #e53e3e; }
+
+        .msg-erro {
+            font-size: 12px;
+            color: #e53e3e;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .msg-erro.visivel { display: block; }
+
+        /* ── Horários disponíveis ─────────────────────── */
+        .horarios {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .horario-btn {
+            padding: 7px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+            transition: all 0.15s;
+        }
+
+        .horario-btn:hover { border-color: #1a9e75; color: #1a9e75; }
+
+        .horario-btn.selecionado {
+            background: #1a9e75;
+            color: #fff;
+            border-color: #1a9e75;
+        }
+
+        .horario-btn.indisponivel {
+            background: #f0f0f0;
+            color: #bbb;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* ── Rodapé do formulário ─────────────────────── */
+        .rodape-form {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+        }
+
+        .btn:hover { background: #f0f0f0; }
+
+        .btn-primario {
+            background: #1a9e75;
+            color: #fff;
+            border-color: #1a9e75;
+            font-weight: bold;
+        }
+
+        .btn-primario:hover { background: #148062; }
+
+        /* ── Alerta de sucesso ────────────────────────── */
+        .alerta-sucesso {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* ── Resumo da consulta ───────────────────────── */
+        .resumo {
+            background: #f0fdf4;
+            border: 1px solid #6ee7b7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .resumo h3 { font-size: 15px; margin-bottom: 12px; color: #065f46; }
+
+        .resumo table { width: 100%; font-size: 14px; }
+        .resumo td { padding: 5px 0; color: #333; }
+        .resumo td:first-child { color: #888; width: 140px; }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 48px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">Agenda<span>Clínica</span></div>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="#" class="ativo">Consultas</a>
+            <a href="#">Pacientes</a>
+            <a href="#">Médicos</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Navegação de contexto -->
+        <p class="breadcrumb">
+            <a href="index.html">Início</a> &rsaquo;
+            <a href="#">Consultas</a> &rsaquo;
+            Nova consulta
+        </p>
+
+        <h1>Agendar nova consulta</h1>
+
+        <!-- Alerta de sucesso -->
+        <div class="alerta-sucesso" id="alerta-sucesso">
+            ✓ Consulta agendada com sucesso! Um e-mail de confirmação será enviado ao paciente.
+        </div>
+
+        <div class="card">
+
+            <!-- ── Seção 1: Dados do paciente ─────────── -->
+            <div class="secao">
+                <p class="secao-titulo">Dados do paciente</p>
+
+                <div class="campo">
+                    <label for="paciente-nome">Nome completo *</label>
+                    <input
+                        type="text"
+                        id="paciente-nome"
+                        placeholder="Nome completo do paciente"
+                        minlength="3"
+                        maxlength="100"
+                        required
+                    />
+                    <p class="msg-erro" id="erro-paciente-nome">Informe o nome completo do paciente.</p>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="paciente-cpf">CPF *</label>
+                        <input
+                            type="text"
+                            id="paciente-cpf"
+                            placeholder="000.000.000-00"
+                            maxlength="14"
+                            required
+                        />
+                        <p class="msg-erro" id="erro-paciente-cpf">Informe um CPF válido.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="paciente-telefone">Telefone *</label>
+                        <input
+                            type="tel"
+                            id="paciente-telefone"
+                            placeholder="(84) 99999-9999"
+                            maxlength="15"
+                            required
+                        />
+                        <p class="msg-erro" id="erro-paciente-telefone">Informe um telefone válido.</p>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="paciente-email">E-mail</label>
+                    <input
+                        type="text"
+                        id="paciente-email"
+                        placeholder="email@exemplo.com"
+                        maxlength="100"
+                    />
+                    <p class="msg-erro" id="erro-paciente-email">Informe um e-mail válido.</p>
+                </div>
+            </div>
+
+            <!-- ── Seção 2: Dados da consulta ─────────── -->
+            <div class="secao">
+                <p class="secao-titulo">Dados da consulta</p>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="especialidade">Especialidade *</label>
+                        <select id="especialidade" required onchange="atualizarMedicos()">
+                            <option value="">Selecione...</option>
+                            <option value="clinica">Clínica Geral</option>
+                            <option value="cardiologia">Cardiologia</option>
+                            <option value="dermatologia">Dermatologia</option>
+                            <option value="ortopedia">Ortopedia</option>
+                            <option value="pediatria">Pediatria</option>
+                        </select>
+                        <p class="msg-erro" id="erro-especialidade">Selecione uma especialidade.</p>
+                    </div>
+                    <div class="campo">
+                        <label for="medico">Médico(a) *</label>
+                        <select id="medico" required onchange="atualizarHorarios()">
+                            <option value="">Selecione a especialidade primeiro</option>
+                        </select>
+                        <p class="msg-erro" id="erro-medico">Selecione um médico.</p>
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="data">Data *</label>
+                        <input
+                            type="date"
+                            id="data"
+                            required
+                            onchange="atualizarHorarios()"
+                        />
+                        <p class="msg-erro" id="erro-data">Selecione uma data válida (não pode ser passada).</p>
+                    </div>
+                    <div class="campo">
+                        <label for="tipo">Tipo de consulta *</label>
+                        <select id="tipo" required>
+                            <option value="">Selecione...</option>
+                            <option value="consulta">Consulta de rotina</option>
+                            <option value="retorno">Retorno</option>
+                            <option value="exame">Avaliação / Exame</option>
+                            <option value="urgencia">Urgência</option>
+                        </select>
+                        <p class="msg-erro" id="erro-tipo">Selecione o tipo de consulta.</p>
+                    </div>
+                </div>
+
+                <!-- Horários disponíveis -->
+                <div class="campo">
+                    <label>Horário disponível *</label>
+                    <div class="horarios" id="horarios-container">
+                        <p style="font-size:13px; color:#aaa;">Selecione médico e data para ver os horários.</p>
+                    </div>
+                    <input type="hidden" id="horario-selecionado" />
+                    <p class="msg-erro" id="erro-horario">Selecione um horário disponível.</p>
+                </div>
+            </div>
+
+            <!-- ── Seção 3: Informações adicionais ────── -->
+            <div class="secao">
+                <p class="secao-titulo">Informações adicionais</p>
+
+                <div class="campo">
+                    <label for="convenio">Convênio</label>
+                    <select id="convenio">
+                        <option value="particular">Particular</option>
+                        <option value="unimed">Unimed</option>
+                        <option value="bradesco">Bradesco Saúde</option>
+                        <option value="sulamerica">SulAmérica</option>
+                        <option value="hapvida">Hapvida</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="observacoes">Observações</label>
+                    <textarea
+                        id="observacoes"
+                        placeholder="Sintomas, histórico relevante, alergias..."
+                        maxlength="500"
+                    ></textarea>
+                    <p style="font-size:12px; color:#aaa; margin-top:4px;">
+                        <span id="cont-obs">0</span>/500 caracteres
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="rodape-form">
+                <button class="btn" onclick="limparFormulario()">Limpar</button>
+                <button class="btn btn-primario" onclick="validarFormulario()">Confirmar agendamento</button>
+            </div>
+
+        </div><!-- /card -->
+
+        <!-- Resumo exibido após confirmação -->
+        <div class="resumo" id="resumo">
+            <h3>Resumo do agendamento</h3>
+            <table>
+                <tr><td>Paciente</td><td id="r-paciente">—</td></tr>
+                <tr><td>Especialidade</td><td id="r-especialidade">—</td></tr>
+                <tr><td>Médico(a)</td><td id="r-medico">—</td></tr>
+                <tr><td>Data</td><td id="r-data">—</td></tr>
+                <tr><td>Horário</td><td id="r-horario">—</td></tr>
+                <tr><td>Tipo</td><td id="r-tipo">—</td></tr>
+                <tr><td>Convênio</td><td id="r-convenio">—</td></tr>
+            </table>
+        </div>
+
+    </main>
+
+    <footer>
+        AgendaClínica &copy; 2025 — Sistema de Gerenciamento de Consultas
+    </footer>
+
+    <script>
+        // ── Data mínima = hoje ───────────────────────────
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('data').min = hoje;
+
+        // ── Médicos por especialidade ────────────────────
+        const medicos = {
+            clinica:      ['Dr. Marcos Lima', 'Dra. Paula Fonseca'],
+            cardiologia:  ['Dra. Carla Melo', 'Dr. Ricardo Azevedo'],
+            dermatologia: ['Dra. Renata Cruz'],
+            ortopedia:    ['Dr. Felipe Torres', 'Dra. Bruna Dias'],
+            pediatria:    ['Dra. Sofia Nunes'],
+        };
+
+        const todosHorarios = ['07:30','08:00','08:30','09:00','09:30','10:00',
+                               '10:30','11:00','14:00','14:30','15:00','15:30',
+                               '16:00','16:30','17:00'];
+        const indisponiveis = ['08:30','10:00','14:30','16:00'];
+
+        // ── Atualizar lista de médicos ───────────────────
+        function atualizarMedicos() {
+            const esp = document.getElementById('especialidade').value;
+            const sel = document.getElementById('medico');
+            sel.innerHTML = '';
+
+            if (!esp) {
+                sel.innerHTML = '<option value="">Selecione a especialidade primeiro</option>';
+                return;
+            }
+
+            sel.innerHTML = '<option value="">Selecione um médico...</option>';
+            (medicos[esp] || []).forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                sel.appendChild(opt);
+            });
+
+            atualizarHorarios();
+        }
+
+        // ── Gerar botões de horário ──────────────────────
+        function atualizarHorarios() {
+            const medico = document.getElementById('medico').value;
+            const data   = document.getElementById('data').value;
+            const cont   = document.getElementById('horarios-container');
+            document.getElementById('horario-selecionado').value = '';
+
+            if (!medico || !data) {
+                cont.innerHTML = '<p style="font-size:13px;color:#aaa;">Selecione médico e data para ver os horários.</p>';
+                return;
+            }
+
+            cont.innerHTML = '';
+            todosHorarios.forEach(h => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = h;
+                btn.className = 'horario-btn' + (indisponiveis.includes(h) ? ' indisponivel' : '');
+                if (!indisponiveis.includes(h)) {
+                    btn.onclick = () => selecionarHorario(h, btn);
+                }
+                cont.appendChild(btn);
+            });
+        }
+
+        function selecionarHorario(h, btn) {
+            document.querySelectorAll('.horario-btn').forEach(b => b.classList.remove('selecionado'));
+            btn.classList.add('selecionado');
+            document.getElementById('horario-selecionado').value = h;
+        }
+
+        // ── Contador de caracteres ───────────────────────
+        document.getElementById('observacoes').addEventListener('input', function () {
+            document.getElementById('cont-obs').textContent = this.value.length;
+        });
+
+        // ── Máscara CPF ──────────────────────────────────
+        document.getElementById('paciente-cpf').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            this.value = v;
+        });
+
+        // ── Máscara Telefone ─────────────────────────────
+        document.getElementById('paciente-telefone').addEventListener('input', function () {
+            let v = this.value.replace(/\D/g, '');
+            if (v.length <= 10) {
+                v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+            } else {
+                v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+            }
+            this.value = v;
+        });
+
+        // ── Helpers ──────────────────────────────────────
+        function mostrarErro(id, mostrar) {
+            document.getElementById(id).classList.toggle('visivel', mostrar);
+        }
+
+        function marcarCampo(id, erro) {
+            document.getElementById(id).classList.toggle('erro', erro);
+        }
+
+        function vazio(id) {
+            return document.getElementById(id).value.trim() === '';
+        }
+
+        function emailValido(id) {
+            const v = document.getElementById(id).value.trim();
+            if (v === '') return true;
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        }
+
+        function cpfValido(id) {
+            return document.getElementById(id).value.replace(/\D/g, '').length === 11;
+        }
+
+        function telValido(id) {
+            const n = document.getElementById(id).value.replace(/\D/g, '');
+            return n.length >= 10 && n.length <= 11;
+        }
+
+        function dataValida(id) {
+            const v = document.getElementById(id).value;
+            return v !== '' && v >= hoje;
+        }
+
+        // ── Validação geral ──────────────────────────────
+        function validarFormulario() {
+            let valido = true;
+
+            const nomeOk = !vazio('paciente-nome');
+            marcarCampo('paciente-nome', !nomeOk);
+            mostrarErro('erro-paciente-nome', !nomeOk);
+            if (!nomeOk) valido = false;
+
+            const cpfOk = cpfValido('paciente-cpf');
+            marcarCampo('paciente-cpf', !cpfOk);
+            mostrarErro('erro-paciente-cpf', !cpfOk);
+            if (!cpfOk) valido = false;
+
+            const telOk = telValido('paciente-telefone');
+            marcarCampo('paciente-telefone', !telOk);
+            mostrarErro('erro-paciente-telefone', !telOk);
+            if (!telOk) valido = false;
+
+            const emailOk = emailValido('paciente-email');
+            marcarCampo('paciente-email', !emailOk);
+            mostrarErro('erro-paciente-email', !emailOk);
+            if (!emailOk) valido = false;
+
+            const espOk = !vazio('especialidade');
+            marcarCampo('especialidade', !espOk);
+            mostrarErro('erro-especialidade', !espOk);
+            if (!espOk) valido = false;
+
+            const medOk = !vazio('medico');
+            marcarCampo('medico', !medOk);
+            mostrarErro('erro-medico', !medOk);
+            if (!medOk) valido = false;
+
+            const dataOk = dataValida('data');
+            marcarCampo('data', !dataOk);
+            mostrarErro('erro-data', !dataOk);
+            if (!dataOk) valido = false;
+
+            const tipoOk = !vazio('tipo');
+            marcarCampo('tipo', !tipoOk);
+            mostrarErro('erro-tipo', !tipoOk);
+            if (!tipoOk) valido = false;
+
+            const horarioOk = document.getElementById('horario-selecionado').value !== '';
+            mostrarErro('erro-horario', !horarioOk);
+            if (!horarioOk) valido = false;
+
+            if (valido) exibirSucesso();
+        }
+
+        // ── Exibir resumo após confirmação ───────────────
+        function exibirSucesso() {
+            const espSel  = document.getElementById('especialidade');
+            const tipoSel = document.getElementById('tipo');
+            const convSel = document.getElementById('convenio');
+            const dataVal = document.getElementById('data').value;
+
+            const [ano, mes, dia] = dataVal.split('-');
+            const dataFormatada = `${dia}/${mes}/${ano}`;
+
+            document.getElementById('r-paciente').textContent      = document.getElementById('paciente-nome').value;
+            document.getElementById('r-especialidade').textContent = espSel.options[espSel.selectedIndex].text;
+            document.getElementById('r-medico').textContent        = document.getElementById('medico').value;
+            document.getElementById('r-data').textContent          = dataFormatada;
+            document.getElementById('r-horario').textContent       = document.getElementById('horario-selecionado').value;
+            document.getElementById('r-tipo').textContent          = tipoSel.options[tipoSel.selectedIndex].text;
+            document.getElementById('r-convenio').textContent      = convSel.options[convSel.selectedIndex].text;
+
+            document.getElementById('alerta-sucesso').style.display = 'block';
+            document.getElementById('resumo').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── Limpar formulário ────────────────────────────
+        function limparFormulario() {
+            ['paciente-nome','paciente-cpf','paciente-telefone','paciente-email',
+             'especialidade','medico','data','tipo','observacoes'].forEach(id => {
+                document.getElementById(id).value = '';
+                document.getElementById(id).classList.remove('erro');
+            });
+            document.getElementById('horario-selecionado').value = '';
+            document.getElementById('horarios-container').innerHTML =
+                '<p style="font-size:13px;color:#aaa;">Selecione médico e data para ver os horários.</p>';
+            document.querySelectorAll('.msg-erro').forEach(el => el.classList.remove('visivel'));
+            document.getElementById('alerta-sucesso').style.display = 'none';
+            document.getElementById('resumo').style.display = 'none';
+            document.getElementById('cont-obs').textContent = '0';
+        }
+    </script>
+
+</body>
+</html>

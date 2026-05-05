@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AgendaClínica</title>
+        <style>
+            /* ── Reset básico ─────────────────────────────── */
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f8;
+                color: #333;
+            }
+            
+            /* ── Cabeçalho ────────────────────────────────── */
+            header {
+                background-color: #fff;
+                border-bottom: 1px solid #ddd;
+                padding: 16px 32px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            header .logo {
+                font-size: 20px;
+                font-weight: bold;
+            }
+            
+            header .logo span {
+                color: #1a9e75;
+            }
+            
+            nav a {
+                text-decoration: none;
+                color: #555;
+                margin-left: 24px;
+                font-size: 14px;
+            }
+            
+            nav a.ativo {
+                color: #1a9e75;
+                font-weight: bold;
+            }
+            
+            /* ── Conteúdo principal ───────────────────────── */
+            main {
+                max-width: 960px;
+                margin: 32px auto;
+                padding: 0 16px;
+            }
+            
+            h2 {
+                font-size: 18px;
+                margin-bottom: 16px;
+                color: #333;
+            }
+            
+            /* ── Cards de resumo ──────────────────────────── */
+            .cards {
+                display: flex;
+                gap: 16px;
+                margin-bottom: 32px;
+                flex-wrap: wrap;
+            }
+            
+            .card {
+                background: #fff;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 16px 24px;
+                flex: 1;
+                min-width: 160px;
+            }
+            
+            .card .rotulo {
+                font-size: 13px;
+                color: #888;
+                margin-bottom: 8px;
+            }
+            
+            .card .valor {
+                font-size: 28px;
+                font-weight: bold;
+            }
+            
+            .card .valor.verde  { color: #1a9e75; }
+            .card .valor.laranja { color: #d97706; }
+            
+            /* ── Barra acima da tabela ────────────────────── */
+            .barra-topo {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+            }
+            
+            /* ── Botões ───────────────────────────────────── */
+            .btn {
+                padding: 8px 16px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                background: #fff;
+                cursor: pointer;
+                font-size: 14px;
+            }
+            
+            .btn:hover { background: #f0f0f0; }
+            
+            .btn-primario {
+                background: #1a9e75;
+                color: #fff;
+                border-color: #1a9e75;
+            }
+            
+            .btn-primario:hover { background: #14816000; }
+            
+            /* ── Tabela de consultas ──────────────────────── */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: #fff;
+                border-radius: 8px;
+                overflow: hidden;
+                border: 1px solid #ddd;
+            }
+            
+            thead {
+                background-color: #f9f9f9;
+            }
+            
+            th, td {
+                text-align: left;
+                padding: 12px 16px;
+                font-size: 14px;
+                border-bottom: 1px solid #eee;
+            }
+            
+            th { color: #666; font-weight: 600; }
+            
+            tr:last-child td { border-bottom: none; }
+            
+            /* ── Badges de status ─────────────────────────── */
+            .badge {
+                display: inline-block;
+                padding: 3px 10px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+            
+            .badge-verde   { background: #d1fae5; color: #065f46; }
+            .badge-amarelo { background: #fef3c7; color: #92400e; }
+            .badge-cinza   { background: #e5e7eb; color: #4b5563; }
+            
+            /* ── Rodapé ───────────────────────────────────── */
+            footer {
+                text-align: center;
+                padding: 24px;
+                font-size: 13px;
+                color: #aaa;
+                margin-top: 48px;
+            }
+        </style>
+    </head>
+    <body>
+
+    <!-- Cabeçalho com navegação -->
+        <header>
+            <div class="logo">Agenda<span>Clínica</span></div>
+            <nav>
+            <a href="#" class="ativo">Início</a>
+            <a href="#">Consultas</a>
+            <a href="#">Pacientes</a>
+            <a href="#">Médicos</a>
+            </nav>
+        </header>
+
+        <main>
+
+            <!-- Cards de resumo -->
+            <h2>Resumo do dia</h2>
+            <div class="cards">
+                <div class="card">
+                    <p class="rotulo">Consultas hoje</p>
+                    <p class="valor">8</p>
+                </div>
+                <div class="card">
+                    <p class="rotulo">Confirmadas</p>
+                    <p class="valor verde">5</p>
+                </div>
+                <div class="card">
+                    <p class="rotulo">Aguardando</p>
+                    <p class="valor laranja">3</p>
+                </div>
+                <div class="card">
+                    <p class="rotulo">Total na semana</p>
+                    <p class="valor">34</p>
+                </div>
+            </div>
+
+        <!-- Tabela de próximas consultas -->
+            <div class="barra-topo">
+                <h2>Próximas consultas</h2>
+                <button class="btn btn-primario" onclick="alert('Abrir formulário de nova consulta')">
+                + Nova consulta
+                </button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Horário</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Especialidade</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>08:00</td>
+                        <td>Ana Souza</td>
+                        <td>Dr. Marcos Lima</td>
+                        <td>Clínica Geral</td>
+                        <td><span class="badge badge-verde">Confirmada</span></td>
+                        <td><button class="btn">Ver</button></td>
+                    </tr>
+                    <tr>
+                        <td>09:30</td>
+                        <td>João Ferreira</td>
+                        <td>Dra. Carla Melo</td>
+                        <td>Cardiologia</td>
+                        <td><span class="badge badge-amarelo">Aguardando</span></td>
+                        <td><button class="btn">Ver</button></td>
+                    </tr>
+                    <tr>
+                        <td>11:00</td>
+                        <td>Maria Oliveira</td>
+                        <td>Dr. Marcos Lima</td>
+                        <td>Clínica Geral</td>
+                        <td><span class="badge badge-verde">Confirmada</span></td>
+                        <td><button class="btn">Ver</button></td>
+                    </tr>
+                    <tr>
+                        <td>14:00</td>
+                        <td>Pedro Santos</td>
+                        <td>Dra. Renata Cruz</td>
+                        <td>Dermatologia</td>
+                        <td><span class="badge badge-amarelo">Aguardando</span></td>
+                        <td><button class="btn">Ver</button></td>
+                    </tr>
+                    <tr>
+                        <td>15:30</td>
+                        <td>Lucia Pereira</td>
+                        <td>Dra. Carla Melo</td>
+                        <td>Cardiologia</td>
+                        <td><span class="badge badge-cinza">Cancelada</span></td>
+                        <td><button class="btn">Ver</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </main>
+
+        <footer>
+            AgendaClínica &copy; 2025 — Sistema de Gerenciamento de Consultas
+        </footer>
+
+    </body>
+</html>
