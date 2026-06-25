@@ -1,274 +1,482 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>AgendaClínica</title>
-        <style>
-            /* ── Reset básico ─────────────────────────────── */
-            * { box-sizing: border-box; margin: 0; padding: 0; }
-            
-            body {
-                font-family: Arial, sans-serif;
-                background-color: #f4f6f8;
-                color: #333;
-            }
-            
-            /* ── Cabeçalho ────────────────────────────────── */
-            header {
-                background-color: #fff;
-                border-bottom: 1px solid #ddd;
-                padding: 16px 32px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-            
-            header .logo {
-                font-size: 20px;
-                font-weight: bold;
-            }
-            
-            header .logo span {
-                color: #1a9e75;
-            }
-            
-            nav a {
-                text-decoration: none;
-                color: #555;
-                margin-left: 24px;
-                font-size: 14px;
-            }
-            
-            nav a.ativo {
-                color: #1a9e75;
-                font-weight: bold;
-            }
-            
-            /* ── Conteúdo principal ───────────────────────── */
-            main {
-                max-width: 960px;
-                margin: 32px auto;
-                padding: 0 16px;
-            }
-            
-            h2 {
-                font-size: 18px;
-                margin-bottom: 16px;
-                color: #333;
-            }
-            
-            /* ── Cards de resumo ──────────────────────────── */
-            .cards {
-                display: flex;
-                gap: 16px;
-                margin-bottom: 32px;
-                flex-wrap: wrap;
-            }
-            
-            .card {
-                background: #fff;
-                border: 1px solid #ddd;
-                border-radius: 8px;
-                padding: 16px 24px;
-                flex: 1;
-                min-width: 160px;
-            }
-            
-            .card .rotulo {
-                font-size: 13px;
-                color: #888;
-                margin-bottom: 8px;
-            }
-            
-            .card .valor {
-                font-size: 28px;
-                font-weight: bold;
-            }
-            
-            .card .valor.verde  { color: #1a9e75; }
-            .card .valor.laranja { color: #d97706; }
-            
-            /* ── Barra acima da tabela ────────────────────── */
-            .barra-topo {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 12px;
-            }
-            
-            /* ── Botões ───────────────────────────────────── */
-            .btn {
-                padding: 8px 16px;
-                border: 1px solid #ccc;
-                border-radius: 6px;
-                background: #fff;
-                cursor: pointer;
-                font-size: 14px;
-            }
-            
-            .btn:hover { background: #f0f0f0; }
-            
-            .btn-primario {
-                background: #1a9e75;
-                color: #fff;
-                border-color: #1a9e75;
-            }
-            
-            .btn-primario:hover { background: #14816000; }
-            
-            /* ── Tabela de consultas ──────────────────────── */
-            table {
-                width: 100%;
-                border-collapse: collapse;
-                background: #fff;
-                border-radius: 8px;
-                overflow: hidden;
-                border: 1px solid #ddd;
-            }
-            
-            thead {
-                background-color: #f9f9f9;
-            }
-            
-            th, td {
-                text-align: left;
-                padding: 12px 16px;
-                font-size: 14px;
-                border-bottom: 1px solid #eee;
-            }
-            
-            th { color: #666; font-weight: 600; }
-            
-            tr:last-child td { border-bottom: none; }
-            
-            /* ── Badges de status ─────────────────────────── */
-            .badge {
-                display: inline-block;
-                padding: 3px 10px;
-                border-radius: 12px;
-                font-size: 12px;
-                font-weight: bold;
-            }
-            
-            .badge-verde   { background: #d1fae5; color: #065f46; }
-            .badge-amarelo { background: #fef3c7; color: #92400e; }
-            .badge-cinza   { background: #e5e7eb; color: #4b5563; }
-            
-            /* ── Rodapé ───────────────────────────────────── */
-            footer {
-                text-align: center;
-                padding: 24px;
-                font-size: 13px;
-                color: #aaa;
-                margin-top: 48px;
-            }
-        </style>
-    </head>
-    <body>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgendaClínica</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Cabeçalho com navegação -->
-        <header>
-            <div class="logo">Agenda<span>Clínica</span></div>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f8; color: #333; }
+
+        /* ── Cabeçalho ────────────────────────────────── */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo { font-size: 20px; font-weight: bold; }
+        header .logo span { color: #1a9e75; }
+
+        .header-direita { display: flex; align-items: center; gap: 20px; }
+
+        nav a { text-decoration: none; color: #555; margin-left: 24px; font-size: 14px; }
+        nav a.ativo { color: #1a9e75; font-weight: bold; }
+
+        .usuario-info { font-size: 13px; color: #555; }
+        .usuario-info strong { color: #333; }
+
+        .btn-sair { font-size: 13px; color: #e53e3e; cursor: pointer; background: none; border: none; padding: 0; }
+        .btn-sair:hover { text-decoration: underline; }
+
+        /* ── Conteúdo ─────────────────────────────────── */
+        main { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+
+        h2 { font-size: 18px; margin-bottom: 16px; color: #333; }
+
+        /* ── Cards ────────────────────────────────────── */
+        .cards { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+
+        .card {
+            background: #fff; border: 1px solid #ddd; border-radius: 8px;
+            padding: 16px 24px; flex: 1; min-width: 160px;
+        }
+
+        .card .rotulo { font-size: 13px; color: #888; margin-bottom: 8px; }
+        .card .valor  { font-size: 28px; font-weight: bold; }
+        .card .valor.verde   { color: #1a9e75; }
+        .card .valor.laranja { color: #d97706; }
+
+        /* ── Barra topo ───────────────────────────────── */
+        .barra-topo {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
+        }
+
+        .barra-topo-esquerda { display: flex; align-items: center; gap: 12px; }
+
+        .nav-semana { display: flex; align-items: center; gap: 8px; }
+
+        .btn-semana {
+            padding: 5px 12px; border: 1px solid #ccc; border-radius: 6px;
+            background: #fff; cursor: pointer; font-size: 13px;
+        }
+        .btn-semana:hover    { background: #f0f0f0; }
+        .btn-semana:disabled { color: #bbb; cursor: not-allowed; background: #f9f9f9; }
+
+        .label-semana { font-size: 13px; color: #666; white-space: nowrap; }
+
+        /* ── Botões ───────────────────────────────────── */
+        .btn-primario {
+            padding: 8px 16px; background: #1a9e75; color: #fff;
+            border: 1px solid #1a9e75; border-radius: 6px;
+            cursor: pointer; font-size: 14px; text-decoration: none;
+        }
+        .btn-primario:hover { background: #148062; }
+
+        .btn-pequeno {
+            padding: 4px 10px; font-size: 12px; border: 1px solid #ccc;
+            border-radius: 4px; background: #fff; cursor: pointer; margin-right: 4px;
+        }
+        .btn-pequeno:hover   { background: #f0f0f0; }
+        .btn-cancelar        { border-color: #e53e3e; color: #e53e3e; }
+        .btn-cancelar:hover  { background: #fff5f5; }
+        .btn-confirmar       { border-color: #1a9e75; color: #1a9e75; }
+        .btn-confirmar:hover { background: #f0fdf4; }
+
+        /* ── Tabela ───────────────────────────────────── */
+        table {
+            width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: 8px; overflow: hidden; border: 1px solid #ddd;
+        }
+
+        thead { background-color: #f9f9f9; }
+
+        th, td { text-align: left; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #eee; }
+        th { color: #666; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        /* ── Badges ───────────────────────────────────── */
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .badge-verde   { background: #d1fae5; color: #065f46; }
+        .badge-amarelo { background: #fef3c7; color: #92400e; }
+        .badge-cinza   { background: #e5e7eb; color: #4b5563; }
+
+        /* ── Mensagens ────────────────────────────────── */
+        .mensagem { text-align: center; padding: 32px; color: #888; font-size: 14px; }
+        .mensagem.erro { color: #666; }
+
+        /* ── Pop-up de cancelamento ───────────────────── */
+        .overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center; justify-content: center;
+            z-index: 100;
+        }
+
+        .overlay.aberto { display: flex; }
+
+        .popup {
+            background: #fff; border-radius: 10px;
+            padding: 28px; max-width: 380px; width: 90%; text-align: center;
+        }
+
+        .popup h3 { font-size: 17px; margin-bottom: 10px; color: #333; }
+        .popup p  { font-size: 14px; color: #555; margin-bottom: 24px; line-height: 1.5; }
+
+        .popup-botoes { display: flex; gap: 12px; justify-content: center; }
+
+        .btn-popup-voltar {
+            padding: 9px 20px; border: 1px solid #ccc; border-radius: 6px;
+            background: #fff; cursor: pointer; font-size: 14px; color: #333;
+        }
+        .btn-popup-voltar:hover { background: #f0f0f0; }
+
+        .btn-popup-confirmar {
+            padding: 9px 20px; border: 1px solid #e53e3e; border-radius: 6px;
+            background: #e53e3e; color: #fff; cursor: pointer; font-size: 14px; font-weight: bold;
+        }
+        .btn-popup-confirmar:hover { background: #c53030; }
+
+        footer { text-align: center; padding: 24px; font-size: 13px; color: #aaa; margin-top: 48px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Agenda<span>Clínica</span></div>
+        <div class="header-direita">
             <nav>
-            <a href="#" class="ativo">Início</a>
-            <a href="#">Consultas</a>
-            <a href="#">Pacientes</a>
-            <a href="#">Médicos</a>
+                <a href="index.html" class="ativo">Início</a>
+                <a href="medicos.html">Médicos</a>
             </nav>
-        </header>
+            <div class="usuario-info">Olá, <strong id="nome-usuario">...</strong></div>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </div>
+    </header>
 
-        <main>
+    <main>
+        <h2>Resumo de hoje</h2>
+        <div class="cards">
+            <div class="card">
+                <p class="rotulo">Consultas hoje</p>
+                <p class="valor" id="total">0</p>
+            </div>
+            <div class="card">
+                <p class="rotulo">Confirmadas</p>
+                <p class="valor verde" id="confirmadas">0</p>
+            </div>
+            <div class="card">
+                <p class="rotulo">Aguardando</p>
+                <p class="valor laranja" id="aguardando">0</p>
+            </div>
+            <div class="card">
+                <p class="rotulo">Canceladas</p>
+                <p class="valor" id="canceladas">0</p>
+            </div>
+        </div>
 
-            <!-- Cards de resumo -->
-            <h2>Resumo do dia</h2>
-            <div class="cards">
-                <div class="card">
-                    <p class="rotulo">Consultas hoje</p>
-                    <p class="valor">8</p>
-                </div>
-                <div class="card">
-                    <p class="rotulo">Confirmadas</p>
-                    <p class="valor verde">5</p>
-                </div>
-                <div class="card">
-                    <p class="rotulo">Aguardando</p>
-                    <p class="valor laranja">3</p>
-                </div>
-                <div class="card">
-                    <p class="rotulo">Total na semana</p>
-                    <p class="valor">34</p>
+        <div class="barra-topo">
+            <div class="barra-topo-esquerda">
+                <h2 id="titulo-tabela">Consultas</h2>
+                <div class="nav-semana">
+                    <button class="btn-semana" id="btn-anterior" onclick="mudarSemana(-1)">&#8592;</button>
+                    <span class="label-semana" id="label-semana">—</span>
+                    <button class="btn-semana" id="btn-proxima"  onclick="mudarSemana(1)">&#8594;</button>
                 </div>
             </div>
+            <a href="nova-consulta.html" id="btn-nova-consulta-wrapper">
+                <button class="btn-primario">+ Nova consulta</button>
+            </a>
+        </div>
 
-        <!-- Tabela de próximas consultas -->
-            <div class="barra-topo">
-                <h2>Próximas consultas</h2>
-                <button class="btn btn-primario" onclick="alert('Abrir formulário de nova consulta')">
-                + Nova consulta
-                </button>
+        <table>
+            <thead><tr id="cabecalho-tabela"></tr></thead>
+            <tbody id="tabela-corpo">
+                <tr><td colspan="7" class="mensagem">Carregando consultas...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <!-- Pop-up de confirmação de cancelamento -->
+    <div class="overlay" id="overlay">
+        <div class="popup">
+            <h3>Cancelar consulta</h3>
+            <p id="popup-texto">Tem certeza que deseja cancelar esta consulta? Esta ação não pode ser desfeita.</p>
+            <div class="popup-botoes">
+                <button class="btn-popup-voltar"    onclick="fecharPopup()">Voltar</button>
+                <button class="btn-popup-confirmar" onclick="confirmarCancelamento()">Sim, cancelar</button>
             </div>
+        </div>
+    </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Horário</th>
-                        <th>Paciente</th>
-                        <th>Médico</th>
-                        <th>Especialidade</th>
-                        <th>Status</th>
-                        <th>Ação</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>08:00</td>
-                        <td>Ana Souza</td>
-                        <td>Dr. Marcos Lima</td>
-                        <td>Clínica Geral</td>
-                        <td><span class="badge badge-verde">Confirmada</span></td>
-                        <td><button class="btn">Ver</button></td>
-                    </tr>
-                    <tr>
-                        <td>09:30</td>
-                        <td>João Ferreira</td>
-                        <td>Dra. Carla Melo</td>
-                        <td>Cardiologia</td>
-                        <td><span class="badge badge-amarelo">Aguardando</span></td>
-                        <td><button class="btn">Ver</button></td>
-                    </tr>
-                    <tr>
-                        <td>11:00</td>
-                        <td>Maria Oliveira</td>
-                        <td>Dr. Marcos Lima</td>
-                        <td>Clínica Geral</td>
-                        <td><span class="badge badge-verde">Confirmada</span></td>
-                        <td><button class="btn">Ver</button></td>
-                    </tr>
-                    <tr>
-                        <td>14:00</td>
-                        <td>Pedro Santos</td>
-                        <td>Dra. Renata Cruz</td>
-                        <td>Dermatologia</td>
-                        <td><span class="badge badge-amarelo">Aguardando</span></td>
-                        <td><button class="btn">Ver</button></td>
-                    </tr>
-                    <tr>
-                        <td>15:30</td>
-                        <td>Lucia Pereira</td>
-                        <td>Dra. Carla Melo</td>
-                        <td>Cardiologia</td>
-                        <td><span class="badge badge-cinza">Cancelada</span></td>
-                        <td><button class="btn">Ver</button></td>
-                    </tr>
-                </tbody>
-            </table>
+    <footer>AgendaClínica &copy; 2025 — Sistema de Gerenciamento de Consultas</footer>
 
-        </main>
+    <script>
+        const usuario = JSON.parse(localStorage.getItem('usuario'));
+        if (!usuario) window.location.href = 'login.html';
 
-        <footer>
-            AgendaClínica &copy; 2025 — Sistema de Gerenciamento de Consultas
-        </footer>
+        document.getElementById('nome-usuario').textContent = usuario.nome;
 
-    </body>
+        if (usuario.perfil === 'medico') {
+            document.getElementById('btn-nova-consulta-wrapper').style.display = 'none';
+        }
+
+        // ── Controle de semana ───────────────────────────
+        let offsetDia   = 0;
+        let todasConsultas = [];
+        let idParaCancelar = null;
+
+        function diaDeOffset(offset) {
+            const dia = new Date();
+            dia.setDate(dia.getDate() + offset);
+            dia.setHours(0, 0, 0, 0);
+            return dia;
+        }
+
+        function toISO(date) {
+            const ano = date.getFullYear();
+            const mes = String(date.getMonth() + 1).padStart(2, '0');
+            const dia = String(date.getDate()).padStart(2, '0');
+            return `${ano}-${mes}-${dia}`;
+        }
+
+        function formatarData(iso) {
+            const [ano, mes, dia] = iso.split('-');
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        function consultasDoDia(offset) {
+            const data = toISO(diaDeOffset(offset));
+            return todasConsultas.filter(c => c.data === data);
+        }
+
+        function atualizarLabelSemana() {
+            const data = toISO(diaDeOffset(offsetDia));
+            document.getElementById('label-semana').textContent =
+                formatarData(data);
+        }
+
+        function mudarSemana(direcao) {
+            offsetDia += direcao;
+            renderizarSemana();
+        }
+        // ── Cabeçalho por perfil ─────────────────────────
+        function montarCabecalho() {
+            const cab = document.getElementById('cabecalho-tabela');
+            if (usuario.perfil === 'recepcionista') {
+                cab.innerHTML = `<th>Data</th><th>Horário</th><th>Paciente</th><th>Médico</th><th>Especialidade</th><th>Status</th><th>Ações</th>`;
+            } else if (usuario.perfil === 'medico') {
+                document.getElementById('titulo-tabela').textContent = 'Meus atendimentos';
+                cab.innerHTML = `<th>Data</th><th>Horário</th><th>Paciente</th><th>Tipo</th><th>Convênio</th><th>Status</th>`;
+            } else {
+                document.getElementById('titulo-tabela').textContent = 'Minhas consultas';
+                cab.innerHTML = `<th>Data</th><th>Horário</th><th>Médico</th><th>Especialidade</th><th>Tipo</th><th>Status</th><th>Ações</th>`;
+            }
+        }
+
+        // ── Buscar consultas ─────────────────────────────
+        async function carregarConsultas() {
+            try {
+                let url = '/consultas';
+                if (usuario.perfil === 'paciente') {
+                    url += '?pacienteId=' + usuario.id;
+                } else if (usuario.perfil === 'medico') {
+                    url += '?medicoNome=' + encodeURIComponent(usuario.nome);
+                }
+                const resposta = await fetch(url);
+                todasConsultas = await resposta.json();
+                atualizarCards();
+                renderizarSemana();
+            } catch (e) {
+                document.getElementById('tabela-corpo').innerHTML =
+                    '<tr><td colspan="7" class="mensagem erro">Nenhuma consulta registrada hoje.</td></tr>';
+            }
+        }
+
+        // ── Cards: baseados no dia de hoje ───────────────
+        function atualizarCards() {
+            const hoje        = toISO(new Date());
+            const deHoje      = todasConsultas.filter(c => c.data === hoje);
+            document.getElementById('total').textContent       = deHoje.length;
+            document.getElementById('confirmadas').textContent = deHoje.filter(c => c.status === 'confirmada').length;
+            document.getElementById('aguardando').textContent  = deHoje.filter(c => c.status === 'aguardando').length;
+            document.getElementById('canceladas').textContent  = deHoje.filter(c => c.status === 'cancelada').length;
+        }
+
+        function renderizarSemana() {
+            atualizarLabelSemana();
+
+            const corpo     = document.getElementById('tabela-corpo');
+            const consultas = consultasDoDia(offsetDia)
+                .sort((a, b) => a.data !== b.data
+                    ? a.data.localeCompare(b.data)
+                    : a.horario.localeCompare(b.horario));
+
+            document.getElementById('btn-anterior').disabled = false;
+            document.getElementById('btn-proxima').disabled  = false;
+
+            const cols = usuario.perfil === 'medico' ? 6 : 7;
+
+            if (consultas.length === 0) {
+                corpo.innerHTML = `<tr><td colspan="${cols}" class="mensagem">Nenhuma consulta neste dia.</td></tr>`;
+                return;
+            }
+
+            if (usuario.perfil === 'recepcionista') {
+                corpo.innerHTML = consultas.map(c => `
+                    <tr id="linha-${c.id}">
+                        <td>${formatarData(c.data)}</td>
+                        <td>${c.horario}</td>
+                        <td>${c.paciente}</td>
+                        <td>${c.medico}</td>
+                        <td>${c.especialidade}</td>
+                        <td id="status-${c.id}">${badgeStatus(c.status)}</td>
+                        <td id="acoes-${c.id}">
+                            ${
+                                c.status === 'aguardando'
+                                    ? `
+                                        <button class="btn-pequeno btn-confirmar"
+                                                onclick="confirmarConsulta(${c.id})">
+                                            Confirmar
+                                        </button>
+                                        <button class="btn-pequeno btn-cancelar"
+                                                onclick="abrirPopup(${c.id}, '${escapar(c.paciente)}')">
+                                            Cancelar
+                                        </button>
+                                    `
+                                    : c.status === 'confirmada'
+                                        ? `
+                                            <button class="btn-pequeno btn-cancelar"
+                                                    onclick="abrirPopup(${c.id}, '${escapar(c.paciente)}')">
+                                                Cancelar
+                                            </button>
+                                        `
+                                        : '—'
+                            }
+                        </td>
+                    </tr>
+                `).join('');
+            } else if (usuario.perfil === 'medico') {
+                corpo.innerHTML = consultas.map(c => `
+                    <tr>
+                        <td>${formatarData(c.data)}</td>
+                        <td>${c.horario}</td>
+                        <td>${c.paciente}</td>
+                        <td>${c.tipo}</td>
+                        <td>${c.convenio}</td>
+                        <td>${badgeStatus(c.status)}</td>
+                    </tr>
+                `).join('');
+            } else {
+                corpo.innerHTML = consultas.map(c => `
+                    <tr id="linha-${c.id}">
+                        <td>${formatarData(c.data)}</td>
+                        <td>${c.horario}</td>
+                        <td>${c.medico}</td>
+                        <td>${c.especialidade}</td>
+                        <td>${c.tipo}</td>
+                        <td id="status-${c.id}">${badgeStatus(c.status)}</td>
+                        <td id="acoes-${c.id}">
+                            ${c.status !== 'cancelada' ? `
+                                <button class="btn-pequeno btn-cancelar" onclick="abrirPopup(${c.id}, 'sua consulta com ${escapar(c.medico)}')">Cancelar</button>
+                            ` : '—'}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // ── Pop-up de cancelamento ───────────────────────
+        function abrirPopup(id, descricao) {
+            idParaCancelar = id;
+            document.getElementById('popup-texto').textContent =
+                `Tem certeza que deseja cancelar ${descricao}? Esta ação não pode ser desfeita.`;
+            document.getElementById('overlay').classList.add('aberto');
+        }
+
+        function fecharPopup() {
+            document.getElementById('overlay').classList.remove('aberto');
+        }
+
+        async function confirmarCancelamento() {
+            const id = idParaCancelar;
+            document.getElementById('overlay').classList.remove('aberto');
+
+            if (!id) return;
+
+            try {
+                const resposta = await fetch(`/consultas/${id}/status`, {
+                    method:  'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ status: 'cancelada' })
+                });
+
+                if (!resposta.ok) {
+                    alert('Erro ao cancelar a consulta.');
+                    return;
+                }
+
+                const statusEl = document.getElementById(`status-${id}`);
+                const acoesEl  = document.getElementById(`acoes-${id}`);
+                if (statusEl) statusEl.innerHTML = badgeStatus('cancelada');
+                if (acoesEl)  acoesEl.innerHTML  = '—';
+
+                // Atualiza o array local e os cards
+                const idx = todasConsultas.findIndex(c => parseInt(c.id) === parseInt(id));
+                if (idx !== -1) todasConsultas[idx].status = 'cancelada';
+                atualizarCards();
+
+            } catch (e) {
+                alert('Erro de conexão ao tentar cancelar a consulta.');
+            } finally {
+                idParaCancelar = null;
+            }
+        }
+
+        // ── Confirmar consulta (recepcionista) ───────────
+        async function confirmarConsulta(id) {
+            try {
+                await fetch(`/consultas/${id}/status`, {
+                    method:  'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ status: 'confirmada' })
+                });
+                carregarConsultas();
+            } catch (e) {
+                alert('Erro ao confirmar a consulta.');
+            }
+        }
+
+        // ── Helpers ──────────────────────────────────────
+        function badgeStatus(status) {
+            if (status === 'confirmada') return '<span class="badge badge-verde">Confirmada</span>';
+            if (status === 'aguardando') return '<span class="badge badge-amarelo">Aguardando</span>';
+            return '<span class="badge badge-cinza">Cancelada</span>';
+        }
+
+        // Escapa aspas simples para uso em atributos HTML inline
+        function escapar(str) { return str.replace(/'/g, "\\'"); }
+
+        function sair() {
+            localStorage.removeItem('usuario');
+            window.location.href = 'login.html';
+        }
+
+        // Fecha o popup ao clicar fora
+        document.getElementById('overlay').addEventListener('click', function (e) {
+            if (e.target === this) fecharPopup();
+        });
+
+        // ── Inicializar ──────────────────────────────────
+        montarCabecalho();
+        carregarConsultas();
+    </script>
+
+</body>
 </html>

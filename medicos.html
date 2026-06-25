@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgendaClínica — Médicos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* ── Cabeçalho ────────────────────────────────── */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 20px; font-weight: bold; }
+        .logo span { color: #1a9e75; }
+
+        .header-direita {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            margin-left: 24px;
+            font-size: 14px;
+        }
+
+        nav a.ativo { color: #1a9e75; font-weight: bold; }
+
+        .usuario-info { font-size: 13px; color: #555; }
+        .usuario-info strong { color: #333; }
+
+        .btn-sair {
+            font-size: 13px;
+            color: #e53e3e;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .btn-sair:hover { text-decoration: underline; }
+
+        /* ── Conteúdo ─────────────────────────────────── */
+        main {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .subtitulo {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 28px;
+        }
+
+        /* ── Filtro por especialidade ─────────────────── */
+        .filtros {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .filtro-btn {
+            padding: 6px 16px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            color: #555;
+            transition: all 0.15s;
+        }
+
+        .filtro-btn:hover  { border-color: #1a9e75; color: #1a9e75; }
+
+        .filtro-btn.ativo {
+            background: #1a9e75;
+            border-color: #1a9e75;
+            color: #fff;
+        }
+
+        /* ── Grid de cards ────────────────────────────── */
+        .grid-medicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* ── Card do médico ───────────────────────────── */
+        .card-medico {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+
+        .card-medico:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+        .card-foto {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background: #e5e7eb;
+        }
+
+        /* Placeholder de foto gerado com iniciais */
+        .card-foto-placeholder {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .card-corpo {
+            padding: 18px;
+        }
+
+        .card-nome {
+            font-size: 16px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .card-especialidade {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-info {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card-info strong { color: #333; }
+
+        .card-divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 12px 0;
+        }
+
+        .card-crm {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 48px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Agenda<span>Clínica</span></div>
+        <div class="header-direita">
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="medicos.html" class="ativo">Médicos</a>
+            </nav>
+            <div class="usuario-info">
+                Olá, <strong id="nome-usuario">...</strong>
+            </div>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </div>
+    </header>
+
+    <main>
+        <h1>Nossa equipe médica</h1>
+        <p class="subtitulo">Conheça os profissionais disponíveis para atendimento.</p>
+
+        <!-- Filtros por especialidade -->
+        <div class="filtros">
+            <button class="filtro-btn ativo" onclick="filtrar('todas', this)">Todas</button>
+            <button class="filtro-btn" onclick="filtrar('Clínica Geral', this)">Clínica Geral</button>
+            <button class="filtro-btn" onclick="filtrar('Cardiologia', this)">Cardiologia</button>
+            <button class="filtro-btn" onclick="filtrar('Dermatologia', this)">Dermatologia</button>
+            <button class="filtro-btn" onclick="filtrar('Ortopedia', this)">Ortopedia</button>
+            <button class="filtro-btn" onclick="filtrar('Pediatria', this)">Pediatria</button>
+        </div>
+
+        <!-- Grid de médicos -->
+        <div class="grid-medicos" id="grid-medicos"></div>
+    </main>
+
+    <footer>
+        AgendaClínica &copy; 2025 — Sistema de Gerenciamento de Consultas
+    </footer>
+
+    <script>
+        // ── Verificar login ──────────────────────────────
+        const usuario = JSON.parse(localStorage.getItem('usuario'));
+        if (!usuario) window.location.href = 'login.html';
+
+        document.getElementById('nome-usuario').textContent = usuario.nome;
+
+        // ── Dados mockados dos médicos ───────────────────
+        const medicos = [
+            {
+                nome:         'Dr. Marcos Lima',
+                especialidade: 'Clínica Geral',
+                crm:          'CRM/RN 12345',
+                formacao:     'Medicina — UFRN (2005)',
+                residencia:   'Clínica Médica — Hospital Universitário Onofre Lopes (2008)',
+                experiencia:  '17 anos de experiência em atendimento ambulatorial.',
+                horario:      'Segunda a sexta, 07h às 12h',
+                cor:          '#1a9e75',
+            },
+            {
+                nome:         'Dra. Paula Fonseca',
+                especialidade: 'Clínica Geral',
+                crm:          'CRM/RN 23456',
+                formacao:     'Medicina — UFERSA (2010)',
+                residencia:   'Medicina de Família e Comunidade — SMS Natal (2013)',
+                experiencia:  '12 anos de experiência em atenção primária e medicina preventiva.',
+                horario:      'Segunda a sexta, 13h às 18h',
+                cor:          '#0f766e',
+            },
+            {
+                nome:         'Dra. Carla Melo',
+                especialidade: 'Cardiologia',
+                crm:          'CRM/RN 34567',
+                formacao:     'Medicina — UFRN (2003)',
+                residencia:   'Cardiologia — Instituto do Coração (InCor-SP) (2007)',
+                experiencia:  '18 anos de experiência em cardiologia clínica e preventiva.',
+                horario:      'Segunda e quarta, 08h às 12h',
+                cor:          '#dc2626',
+            },
+            {
+                nome:         'Dr. Ricardo Azevedo',
+                especialidade: 'Cardiologia',
+                crm:          'CRM/RN 45678',
+                formacao:     'Medicina — UFPE (2007)',
+                residencia:   'Cardiologia — Hospital das Clínicas de Pernambuco (2011)',
+                experiencia:  '14 anos de experiência com ênfase em arritmias e ecocardiografia.',
+                horario:      'Terça e quinta, 14h às 18h',
+                cor:          '#b91c1c',
+            },
+            {
+                nome:         'Dra. Renata Cruz',
+                especialidade: 'Dermatologia',
+                crm:          'CRM/RN 56789',
+                formacao:     'Medicina — UnP (2009)',
+                residencia:   'Dermatologia — Hospital das Clínicas da USP (2013)',
+                experiencia:  '12 anos de experiência em dermatologia clínica e cosmética.',
+                horario:      'Terça e sexta, 09h às 13h',
+                cor:          '#d97706',
+            },
+            {
+                nome:         'Dr. Felipe Torres',
+                especialidade: 'Ortopedia',
+                crm:          'CRM/RN 67890',
+                formacao:     'Medicina — UFRN (2006)',
+                residencia:   'Ortopedia e Traumatologia — Hospital Walfredo Gurgel (2010)',
+                experiencia:  '15 anos de experiência com foco em cirurgia do joelho e coluna.',
+                horario:      'Segunda, quarta e sexta, 07h às 11h',
+                cor:          '#7c3aed',
+            },
+            {
+                nome:         'Dra. Bruna Dias',
+                especialidade: 'Ortopedia',
+                crm:          'CRM/RN 78901',
+                formacao:     'Medicina — UNIFACEX (2011)',
+                residencia:   'Ortopedia Pediátrica — Hospital Infantil Varela Santiago (2015)',
+                experiencia:  '10 anos de experiência em ortopedia pediátrica e adulto.',
+                horario:      'Terça e quinta, 13h às 17h',
+                cor:          '#6d28d9',
+            },
+            {
+                nome:         'Dra. Sofia Nunes',
+                especialidade: 'Pediatria',
+                crm:          'CRM/RN 89012',
+                formacao:     'Medicina — UFRN (2008)',
+                residencia:   'Pediatria — Hospital Infantil Varela Santiago (2011)',
+                experiencia:  '14 anos de experiência em pediatria geral e neonatologia.',
+                horario:      'Segunda a sexta, 08h às 12h',
+                cor:          '#0284c7',
+            },
+        ];
+
+        // ── Gerar iniciais para o placeholder de foto ────
+        function iniciais(nome) {
+            return nome
+                .replace(/^Dr\.?\s*/i, '')
+                .replace(/^Dra\.?\s*/i, '')
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(p => p[0].toUpperCase())
+                .join('');
+        }
+
+        // ── Renderizar cards ─────────────────────────────
+        function renderizarMedicos(lista) {
+            const grid = document.getElementById('grid-medicos');
+            grid.innerHTML = lista.map(m => `
+                <div class="card-medico" data-especialidade="${m.especialidade}">
+                    <div class="card-foto-placeholder" style="background: ${m.cor};">
+                        ${iniciais(m.nome)}
+                    </div>
+                    <div class="card-corpo">
+                        <p class="card-nome">${m.nome}</p>
+                        <span class="card-especialidade">${m.especialidade}</span>
+                        <div class="card-info">
+                            <p><strong>Formação:</strong> ${m.formacao}</p>
+                            <p><strong>Residência:</strong> ${m.residencia}</p>
+                            <hr class="card-divider" />
+                            <p>${m.experiencia}</p>
+                            <hr class="card-divider" />
+                            <p><strong>Atendimento:</strong> ${m.horario}</p>
+                        </div>
+                        <p class="card-crm">${m.crm}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ── Filtrar por especialidade ────────────────────
+        function filtrar(especialidade, btn) {
+            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+            btn.classList.add('ativo');
+
+            const lista = especialidade === 'todas'
+                ? medicos
+                : medicos.filter(m => m.especialidade === especialidade);
+
+            renderizarMedicos(lista);
+        }
+
+        function sair() {
+            localStorage.removeItem('usuario');
+            window.location.href = 'login.html';
+        }
+
+        // ── Inicializar ──────────────────────────────────
+        renderizarMedicos(medicos);
+    </script>
+
+</body>
+</html>

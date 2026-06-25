@@ -19,16 +19,10 @@
             padding: 24px;
         }
 
-        /* ── Logo ─────────────────────────────────────── */
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 24px;
-        }
-
+        .logo { font-size: 24px; font-weight: bold; margin-bottom: 24px; }
         .logo span { color: #1a9e75; }
 
-        /* ── Abas (Login / Cadastro) ──────────────────── */
+        /* ── Abas ─────────────────────────────────────── */
         .abas {
             display: flex;
             width: 100%;
@@ -55,7 +49,7 @@
             border-bottom-color: #fff;
         }
 
-        /* ── Card do formulário ───────────────────────── */
+        /* ── Card ─────────────────────────────────────── */
         .card {
             background: #fff;
             border: 1px solid #ddd;
@@ -65,14 +59,21 @@
             max-width: 420px;
         }
 
-        /* ── Painel (login ou cadastro) ───────────────── */
+        /* Card de recuperação de senha não tem abas */
+        .card-solo {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 28px;
+            width: 100%;
+            max-width: 420px;
+        }
+
         .painel { display: none; }
         .painel.ativo { display: block; }
 
-        /* ── Campos do formulário ─────────────────────── */
-        .campo {
-            margin-bottom: 16px;
-        }
+        /* ── Campos ───────────────────────────────────── */
+        .campo { margin-bottom: 16px; }
 
         label {
             display: block;
@@ -85,8 +86,7 @@
         input[type="text"],
         input[type="email"],
         input[type="password"],
-        input[type="tel"],
-        select {
+        input[type="tel"] {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid #ccc;
@@ -97,12 +97,8 @@
             transition: border-color 0.2s;
         }
 
-        input:focus, select:focus {
-            outline: none;
-            border-color: #1a9e75;
-        }
-
-        input.erro { border-color: #e53e3e; }
+        input:focus { outline: none; border-color: #1a9e75; }
+        input.erro  { border-color: #e53e3e; }
 
         .msg-erro {
             font-size: 12px;
@@ -113,15 +109,9 @@
 
         .msg-erro.visivel { display: block; }
 
-        /* ── Linha dupla ──────────────────────────────── */
-        .linha-dupla {
-            display: flex;
-            gap: 12px;
-        }
-
+        .linha-dupla { display: flex; gap: 12px; }
         .linha-dupla .campo { flex: 1; }
 
-        /* ── Checkbox ─────────────────────────────────── */
         .campo-check {
             display: flex;
             align-items: center;
@@ -130,14 +120,9 @@
         }
 
         .campo-check input { width: auto; }
-
-        .campo-check label {
-            margin: 0;
-            font-weight: normal;
-            font-size: 13px;
-        }
-
-        /* ── Botão principal ──────────────────────────── */
+        .campo-check label { margin: 0; font-weight: normal; font-size: 13px; }
+        
+        /* ── Botões ───────────────────────────────────── */
         .btn-enviar {
             width: 100%;
             padding: 11px;
@@ -151,9 +136,9 @@
             margin-top: 4px;
         }
 
-        .btn-enviar:hover { background: #148062; }
+        .btn-enviar:hover    { background: #148062; }
+        .btn-enviar:disabled { background: #aaa; cursor: not-allowed; }
 
-        /* ── Link de alternância ──────────────────────── */
         .link-alt {
             text-align: center;
             margin-top: 16px;
@@ -161,22 +146,58 @@
             color: #666;
         }
 
-        .link-alt a {
-            color: #1a9e75;
-            text-decoration: none;
-            font-weight: bold;
+        .link-alt a { color: #1a9e75; text-decoration: none; font-weight: bold; }
+
+        .link-esqueci {
+            text-align: right;
+            margin-top: -8px;
+            margin-bottom: 16px;
+            font-size: 12px;
         }
 
-        /* ── Alerta de sucesso ────────────────────────── */
-        .alerta-sucesso {
-            background: #d1fae5;
-            color: #065f46;
-            border: 1px solid #6ee7b7;
+        .link-esqueci a { color: #1a9e75; text-decoration: none; }
+        .link-esqueci a:hover { text-decoration: underline; }
+
+        /* ── Alertas ──────────────────────────────────── */
+        .alerta {
             border-radius: 6px;
             padding: 10px 14px;
             font-size: 13px;
             margin-bottom: 16px;
             display: none;
+        }
+
+        .alerta-erro    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .alerta-sucesso { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+        /* ── Tela de recuperação de senha ─────────────── */
+        #tela-recuperacao { display: none; flex-direction: column; align-items: center; width: 100%; }
+
+        .recuperacao-titulo {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .recuperacao-subtitulo {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        /* Ícone de envelope simulado */
+        .icone-email {
+            width: 60px;
+            height: 60px;
+            background: #d1fae5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 16px;
         }
     </style>
 </head>
@@ -184,165 +205,199 @@
 
     <div class="logo">Agenda<span>Clínica</span></div>
 
-    <!-- Abas de alternância -->
-    <div class="abas">
-        <div class="aba ativa" id="aba-login" onclick="trocarAba('login')">Entrar</div>
-        <div class="aba" id="aba-cadastro" onclick="trocarAba('cadastro')">Criar conta</div>
+    <!-- ── TELAS DE LOGIN / CADASTRO ──────────────── -->
+    <div id="tela-auth" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+
+        <div class="abas">
+            <div class="aba ativa" id="aba-login"    onclick="trocarAba('login')">Entrar</div>
+            <div class="aba"       id="aba-cadastro" onclick="trocarAba('cadastro')">Criar conta</div>
+        </div>
+
+        <div class="card">
+
+            <!-- ── PAINEL DE LOGIN ──────────────── -->
+            <div class="painel ativo" id="painel-login">
+
+                <div class="alerta alerta-erro" id="erro-login-servidor"></div>
+
+                <div class="campo">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="seu@email.com" maxlength="100" required />
+                    <p class="msg-erro" id="erro-login-email">Informe um e-mail válido.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" placeholder="Sua senha" minlength="6" maxlength="50" required />
+                    <p class="msg-erro" id="erro-login-senha">A senha deve ter pelo menos 6 caracteres.</p>
+                </div>
+
+                <div class="link-esqueci">
+                    <a href="#" onclick="mostrarRecuperacao()">Esqueci minha senha</a>
+                </div>
+
+                <button class="btn-enviar" id="btn-login" onclick="fazerLogin()">Entrar</button>
+
+                <p class="link-alt">
+                    Não tem conta? <a href="#" onclick="trocarAba('cadastro')">Criar conta</a>
+                </p>
+            </div>
+
+            <!-- ── PAINEL DE CADASTRO ────────────── -->
+            <div class="painel" id="painel-cadastro">
+
+                <div class="alerta alerta-erro"    id="erro-cadastro-servidor"></div>
+                <div class="alerta alerta-sucesso" id="sucesso-cadastro">
+                    Cadastro realizado! Faça login para continuar.
+                </div>
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="cad-nome">Nome</label>
+                        <input type="text" id="cad-nome" placeholder="Seu nome"
+                            minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ ]+" required />
+                        <p class="msg-erro" id="erro-cad-nome">Informe seu nome (apenas letras).</p>
+                    </div>
+                    <div class="campo">
+                        <label for="cad-sobrenome">Sobrenome</label>
+                        <input type="text" id="cad-sobrenome" placeholder="Seu sobrenome"
+                            minlength="2" maxlength="50" pattern="[A-Za-zÀ-ÿ ]+" required />
+                        <p class="msg-erro" id="erro-cad-sobrenome">Informe seu sobrenome.</p>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-email">E-mail</label>
+                    <input type="email" id="cad-email" placeholder="seu@email.com" maxlength="100" required />
+                    <p class="msg-erro" id="erro-cad-email">Informe um e-mail válido.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-telefone">Telefone</label>
+                    <input type="tel" id="cad-telefone" placeholder="(84) 99999-9999" maxlength="15" required />
+                    <p class="msg-erro" id="erro-cad-telefone">Informe um telefone válido.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-senha">Senha</label>
+                    <input type="password" id="cad-senha" placeholder="Mínimo 6 caracteres"
+                        minlength="6" maxlength="50" required />
+                    <p class="msg-erro" id="erro-cad-senha">A senha deve ter pelo menos 6 caracteres.</p>
+                </div>
+
+                <div class="campo">
+                    <label for="cad-confirma">Confirmar senha</label>
+                    <input type="password" id="cad-confirma" placeholder="Repita a senha" maxlength="50" required />
+                    <p class="msg-erro" id="erro-cad-confirma">As senhas não coincidem.</p>
+                </div>
+
+                <div class="campo-check">
+                    <input type="checkbox" id="termos" />
+                    <label for="termos">Concordo com os <a href="#" style="color:#1a9e75;">termos de uso</a></label>
+                </div>
+                <p class="msg-erro" id="erro-termos">Você precisa aceitar os termos.</p>
+
+                <button class="btn-enviar" id="btn-cadastro" onclick="fazerCadastro()">Criar conta</button>
+
+                <p class="link-alt">
+                    Já tem conta? <a href="#" onclick="trocarAba('login')">Entrar</a>
+                </p>
+            </div>
+
+        </div>
     </div>
 
-    <div class="card">
+    <!-- ── TELA DE RECUPERAÇÃO DE SENHA ───────────── -->
+    <div id="tela-recuperacao">
 
-        <!-- ── PAINEL DE LOGIN ─────────────────────── -->
-        <div class="painel ativo" id="painel-login">
-            <div class="alerta-sucesso" id="sucesso-login">Login realizado com sucesso!</div>
+        <!-- Estado 1: formulário de e-mail -->
+        <div id="rec-formulario" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+            <div class="card-solo">
+                <p class="recuperacao-titulo">Recuperar senha</p>
+                <p class="recuperacao-subtitulo">
+                    Informe o e-mail da sua conta e simularemos o envio das instruções de recuperação.
+                </p>
 
-            <div class="campo">
-                <label for="login-email">E-mail</label>
-                <input
-                    type="email"
-                    id="login-email"
-                    placeholder="seu@email.com"
-                    maxlength="100"
-                    required
-                />
-                <p class="msg-erro" id="erro-login-email">Informe um e-mail válido.</p>
+                <div class="alerta alerta-erro" id="erro-rec-servidor"></div>
+
+                <div class="campo">
+                    <label for="rec-email">E-mail cadastrado</label>
+                    <input type="email" id="rec-email" placeholder="seu@email.com" maxlength="100" required />
+                    <p class="msg-erro" id="erro-rec-email">Informe um e-mail válido.</p>
+                </div>
+
+                <button class="btn-enviar" id="btn-recuperar" onclick="enviarRecuperacao()">
+                    Enviar instruções
+                </button>
+
+                <p class="link-alt">
+                    <a href="#" onclick="voltarLogin()">Voltar ao login</a>
+                </p>
             </div>
-
-            <div class="campo">
-                <label for="login-senha">Senha</label>
-                <input
-                    type="password"
-                    id="login-senha"
-                    placeholder="Sua senha"
-                    minlength="6"
-                    maxlength="50"
-                    required
-                />
-                <p class="msg-erro" id="erro-login-senha">A senha deve ter pelo menos 6 caracteres.</p>
-            </div>
-
-            <div class="campo-check">
-                <input type="checkbox" id="lembrar" />
-                <label for="lembrar">Lembrar de mim</label>
-            </div>
-
-            <button class="btn-enviar" onclick="validarLogin()">Entrar</button>
-
-            <p class="link-alt">
-                Não tem conta? <a href="#" onclick="trocarAba('cadastro')">Criar conta</a>
-            </p>
         </div>
 
-        <!-- ── PAINEL DE CADASTRO ──────────────────── -->
-        <div class="painel" id="painel-cadastro">
-            <div class="alerta-sucesso" id="sucesso-cadastro">Cadastro realizado! Faça login para continuar.</div>
-
-            <div class="linha-dupla">
-                <div class="campo">
-                    <label for="cad-nome">Nome</label>
-                    <input
-                        type="text"
-                        id="cad-nome"
-                        placeholder="Seu nome"
-                        minlength="2"
-                        maxlength="50"
-                        pattern="[A-Za-zÀ-ÿ ]+"
-                        required
-                    />
-                    <p class="msg-erro" id="erro-cad-nome">Informe seu nome (apenas letras).</p>
-                </div>
-                <div class="campo">
-                    <label for="cad-sobrenome">Sobrenome</label>
-                    <input
-                        type="text"
-                        id="cad-sobrenome"
-                        placeholder="Seu sobrenome"
-                        minlength="2"
-                        maxlength="50"
-                        pattern="[A-Za-zÀ-ÿ ]+"
-                        required
-                    />
-                    <p class="msg-erro" id="erro-cad-sobrenome">Informe seu sobrenome.</p>
-                </div>
+        <!-- Estado 2: confirmação de envio -->
+        <div id="rec-sucesso" style="display:none; flex-direction:column; align-items:center;">
+            <div class="card-solo" style="text-align:center;">
+                <div class="icone-email" style="margin: 0 auto 16px;">✉️</div>
+                <p class="recuperacao-titulo">E-mail enviado!</p>
+                <p style="font-size:14px; color:#555; margin: 12px 0 8px; line-height:1.6;">
+                    Enviamos as instruções para redefinir sua senha para:
+                </p>
+                <p style="font-size:14px; font-weight:bold; color:#333; margin-bottom:20px;" id="rec-email-exibido"></p>
+                <p style="font-size:13px; color:#888; margin-bottom:24px; line-height:1.6;">
+                    Verifique sua caixa de entrada e também a pasta de spam. O link expira em 30 minutos.
+                </p>
+                <button class="btn-enviar" onclick="voltarLogin()">Voltar ao login</button>
             </div>
-
-            <div class="campo">
-                <label for="cad-email">E-mail</label>
-                <input
-                    type="email"
-                    id="cad-email"
-                    placeholder="seu@email.com"
-                    maxlength="100"
-                    required
-                />
-                <p class="msg-erro" id="erro-cad-email">Informe um e-mail válido.</p>
-            </div>
-
-            <div class="campo">
-                <label for="cad-telefone">Telefone</label>
-                <input
-                    type="tel"
-                    id="cad-telefone"
-                    placeholder="(84) 99999-9999"
-                    maxlength="15"
-                    required
-                />
-                <p class="msg-erro" id="erro-cad-telefone">Informe um telefone válido.</p>
-            </div>
-
-            <div class="campo">
-                <label for="cad-perfil">Perfil</label>
-                <select id="cad-perfil" required>
-                    <option value="">Selecione...</option>
-                    <option value="paciente">Paciente</option>
-                    <option value="medico">Médico(a)</option>
-                    <option value="recepcionista">Recepcionista</option>
-                </select>
-                <p class="msg-erro" id="erro-cad-perfil">Selecione um perfil.</p>
-            </div>
-
-            <div class="campo">
-                <label for="cad-senha">Senha</label>
-                <input
-                    type="password"
-                    id="cad-senha"
-                    placeholder="Mínimo 6 caracteres"
-                    minlength="6"
-                    maxlength="50"
-                    required
-                />
-                <p class="msg-erro" id="erro-cad-senha">A senha deve ter pelo menos 6 caracteres.</p>
-            </div>
-
-            <div class="campo">
-                <label for="cad-confirma">Confirmar senha</label>
-                <input
-                    type="password"
-                    id="cad-confirma"
-                    placeholder="Repita a senha"
-                    maxlength="50"
-                    required
-                />
-                <p class="msg-erro" id="erro-cad-confirma">As senhas não coincidem.</p>
-            </div>
-
-            <div class="campo-check">
-                <input type="checkbox" id="termos" />
-                <label for="termos">Concordo com os <a href="#" style="color:#1a9e75;">termos de uso</a></label>
-            </div>
-            <p class="msg-erro" id="erro-termos">Você precisa aceitar os termos.</p>
-
-            <button class="btn-enviar" onclick="validarCadastro()">Criar conta</button>
-
-            <p class="link-alt">
-                Já tem conta? <a href="#" onclick="trocarAba('login')">Entrar</a>
-            </p>
         </div>
 
-    </div><!-- /card -->
+    </div>
 
     <script>
-        // ── Alternar entre abas Login / Cadastro ─────────
+        if (localStorage.getItem('usuario')) window.location.href = 'index.html';
+
+        // ── Enter envia o formulário ativo ───────────────
+        document.getElementById('login-email')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerLogin();
+            });
+
+        document.getElementById('login-senha')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerLogin();
+            });
+
+        document.getElementById('cad-nome')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerCadastro();
+            });
+
+        document.getElementById('cad-sobrenome')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerCadastro();
+            });
+
+        document.getElementById('cad-email')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerCadastro();
+            });
+
+        document.getElementById('cad-telefone')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerCadastro();
+            });
+
+        document.getElementById('cad-senha')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerCadastro();
+            });
+
+        document.getElementById('cad-confirma')
+            .addEventListener('keydown', e => {
+                if (e.key === 'Enter') fazerCadastro();
+            });
+
+        // ── Alternar abas ────────────────────────────────
         function trocarAba(aba) {
             document.getElementById('painel-login').classList.toggle('ativo', aba === 'login');
             document.getElementById('painel-cadastro').classList.toggle('ativo', aba === 'cadastro');
@@ -350,7 +405,48 @@
             document.getElementById('aba-cadastro').classList.toggle('ativa', aba === 'cadastro');
         }
 
-        // ── Helpers de validação ─────────────────────────
+        // ── Tela de recuperação ──────────────────────────
+        function mostrarRecuperacao() {
+            document.getElementById('tela-auth').style.display        = 'none';
+            document.getElementById('tela-recuperacao').style.display = 'flex';
+            document.getElementById('rec-formulario').style.display   = 'flex';
+            document.getElementById('rec-sucesso').style.display      = 'none';
+        }
+
+        function voltarLogin() {
+            document.getElementById('tela-auth').style.display        = 'flex';
+            document.getElementById('tela-recuperacao').style.display = 'none';
+            document.getElementById('rec-email').value                = '';
+            document.getElementById('erro-rec-servidor').style.display = 'none';
+            document.getElementById('erro-rec-email').classList.remove('visivel');
+        }
+
+        async function enviarRecuperacao() {
+            const email   = document.getElementById('rec-email').value.trim();
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            document.getElementById('rec-email').classList.toggle('erro', !emailOk);
+            document.getElementById('erro-rec-email').classList.toggle('visivel', !emailOk);
+            if (!emailOk) return;
+
+            const btn = document.getElementById('btn-recuperar');
+            btn.disabled = true; btn.textContent = 'Enviando...';
+
+            try {
+                await fetch('/recuperar-senha', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ email })
+                });
+            } catch (e) { /* ignora erro de rede — mostra sucesso de qualquer forma */ }
+
+            // Sempre exibe sucesso (não revela se o e-mail existe ou não)
+            document.getElementById('rec-email-exibido').textContent = email;
+            document.getElementById('rec-formulario').style.display  = 'none';
+            document.getElementById('rec-sucesso').style.display     = 'flex';
+        }
+
+        // ── Helpers ──────────────────────────────────────
         function mostrarErro(id, mostrar) {
             document.getElementById(id).classList.toggle('visivel', mostrar);
         }
@@ -359,99 +455,153 @@
             document.getElementById(id).classList.toggle('erro', erro);
         }
 
-        function campoVazio(id) {
-            return document.getElementById(id).value.trim() === '';
-        }
+        function vazio(id) { return document.getElementById(id).value.trim() === ''; }
 
         function emailValido(id) {
-            const val = document.getElementById(id).value;
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById(id).value);
         }
 
         function telefoneValido(id) {
-            const val = document.getElementById(id).value.replace(/\D/g, '');
-            return val.length >= 10 && val.length <= 11;
+            const n = document.getElementById(id).value.replace(/\D/g, '');
+            return n.length >= 10 && n.length <= 11;
         }
 
-        // ── Máscara de telefone ──────────────────────────
         document.getElementById('cad-telefone').addEventListener('input', function () {
             let v = this.value.replace(/\D/g, '');
-            if (v.length <= 10) {
-                v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
-            } else {
-                v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
-            }
+            v = v.length <= 10
+                ? v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3')
+                : v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
             this.value = v;
         });
 
-        // ── Validação do formulário de Login ─────────────
-        function validarLogin() {
+        // ── Login ────────────────────────────────────────
+        async function fazerLogin() {
             let valido = true;
 
             const emailOk = emailValido('login-email');
-            marcarCampo('login-email', !emailOk);
-            mostrarErro('erro-login-email', !emailOk);
+            marcarCampo('login-email', !emailOk); mostrarErro('erro-login-email', !emailOk);
             if (!emailOk) valido = false;
 
-            const senha = document.getElementById('login-senha').value;
+            const senha   = document.getElementById('login-senha').value;
             const senhaOk = senha.length >= 6;
-            marcarCampo('login-senha', !senhaOk);
-            mostrarErro('erro-login-senha', !senhaOk);
+            marcarCampo('login-senha', !senhaOk); mostrarErro('erro-login-senha', !senhaOk);
             if (!senhaOk) valido = false;
 
-            if (valido) {
-                document.getElementById('sucesso-login').style.display = 'block';
+            if (!valido) return;
+
+            const btn = document.getElementById('btn-login');
+            btn.disabled = true; btn.textContent = 'Entrando...';
+
+            try {
+                const resposta = await fetch('/login', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ email: document.getElementById('login-email').value, senha })
+                });
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    const al = document.getElementById('erro-login-servidor');
+                    al.textContent = dados.mensagem; al.style.display = 'block';
+                    btn.disabled = false; btn.textContent = 'Entrar';
+                    return;
+                }
+
+                localStorage.setItem('usuario', JSON.stringify(dados));
+                window.location.href = 'index.html';
+            } catch (e) {
+                const al = document.getElementById('erro-login-servidor');
+                al.textContent = 'Erro de conexão. Verifique se o servidor está rodando.';
+                al.style.display = 'block';
+                btn.disabled = false; btn.textContent = 'Entrar';
             }
         }
 
-        // ── Validação do formulário de Cadastro ──────────
-        function validarCadastro() {
+        // ── Cadastro (sempre paciente) ───────────────────
+        async function fazerCadastro() {
             let valido = true;
 
-            const nomeOk = !campoVazio('cad-nome') && /^[A-Za-zÀ-ÿ ]+$/.test(document.getElementById('cad-nome').value);
-            marcarCampo('cad-nome', !nomeOk);
-            mostrarErro('erro-cad-nome', !nomeOk);
+            const nomeOk = !vazio('cad-nome') && /^[A-Za-zÀ-ÿ ]+$/.test(document.getElementById('cad-nome').value);
+            marcarCampo('cad-nome', !nomeOk); mostrarErro('erro-cad-nome', !nomeOk);
             if (!nomeOk) valido = false;
 
-            const sobrenomeOk = !campoVazio('cad-sobrenome') && /^[A-Za-zÀ-ÿ ]+$/.test(document.getElementById('cad-sobrenome').value);
-            marcarCampo('cad-sobrenome', !sobrenomeOk);
-            mostrarErro('erro-cad-sobrenome', !sobrenomeOk);
+            const sobrenomeOk = !vazio('cad-sobrenome') && /^[A-Za-zÀ-ÿ ]+$/.test(document.getElementById('cad-sobrenome').value);
+            marcarCampo('cad-sobrenome', !sobrenomeOk); mostrarErro('erro-cad-sobrenome', !sobrenomeOk);
             if (!sobrenomeOk) valido = false;
 
             const emailOk = emailValido('cad-email');
-            marcarCampo('cad-email', !emailOk);
-            mostrarErro('erro-cad-email', !emailOk);
+            marcarCampo('cad-email', !emailOk); mostrarErro('erro-cad-email', !emailOk);
             if (!emailOk) valido = false;
 
             const telOk = telefoneValido('cad-telefone');
-            marcarCampo('cad-telefone', !telOk);
-            mostrarErro('erro-cad-telefone', !telOk);
+            marcarCampo('cad-telefone', !telOk); mostrarErro('erro-cad-telefone', !telOk);
             if (!telOk) valido = false;
 
-            const perfilOk = document.getElementById('cad-perfil').value !== '';
-            marcarCampo('cad-perfil', !perfilOk);
-            mostrarErro('erro-cad-perfil', !perfilOk);
-            if (!perfilOk) valido = false;
-
-            const senha = document.getElementById('cad-senha').value;
+            const senha   = document.getElementById('cad-senha').value;
             const senhaOk = senha.length >= 6;
-            marcarCampo('cad-senha', !senhaOk);
-            mostrarErro('erro-cad-senha', !senhaOk);
+            marcarCampo('cad-senha', !senhaOk); mostrarErro('erro-cad-senha', !senhaOk);
             if (!senhaOk) valido = false;
 
-            const confirma = document.getElementById('cad-confirma').value;
+            const confirma   = document.getElementById('cad-confirma').value;
             const confirmaOk = confirma === senha && confirma !== '';
-            marcarCampo('cad-confirma', !confirmaOk);
-            mostrarErro('erro-cad-confirma', !confirmaOk);
+            marcarCampo('cad-confirma', !confirmaOk); mostrarErro('erro-cad-confirma', !confirmaOk);
             if (!confirmaOk) valido = false;
 
             const termosOk = document.getElementById('termos').checked;
             mostrarErro('erro-termos', !termosOk);
             if (!termosOk) valido = false;
 
-            if (valido) {
+            if (!valido) return;
+
+            const btn = document.getElementById('btn-cadastro');
+            btn.disabled = true; btn.textContent = 'Cadastrando...';
+
+            try {
+                const nome = document.getElementById('cad-nome').value.trim()
+                    + ' ' + document.getElementById('cad-sobrenome').value.trim();
+
+                const resposta = await fetch('/usuarios', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({
+                        nome,
+                        email:    document.getElementById('cad-email').value,
+                        senha,
+                        telefone: document.getElementById('cad-telefone').value,
+                    })
+                });
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    const al = document.getElementById('erro-cadastro-servidor');
+                    al.textContent = dados.mensagem; al.style.display = 'block';
+                    btn.disabled = false; btn.textContent = 'Criar conta';
+                    return;
+                }
+
                 document.getElementById('sucesso-cadastro').style.display = 'block';
-                setTimeout(() => trocarAba('login'), 2000);
+
+                document.getElementById('cad-nome').value       = '';
+                document.getElementById('cad-sobrenome').value  = '';
+                document.getElementById('cad-email').value      = '';
+                document.getElementById('cad-telefone').value   = '';
+                document.getElementById('cad-senha').value      = '';
+                document.getElementById('cad-confirma').value   = '';
+                document.getElementById('termos').checked       = false;
+
+                document.querySelectorAll('#painel-cadastro .msg-erro')
+                    .forEach(el => el.classList.remove('visivel'));
+
+                document.querySelectorAll('#painel-cadastro input')
+                    .forEach(el => el.classList.remove('erro'));
+
+                btn.disabled = false;
+                btn.textContent = 'Criar conta';
+            } catch (e) {
+                const al = document.getElementById('erro-cadastro-servidor');
+                al.textContent = 'Erro de conexão. Verifique se o servidor está rodando.';
+                al.style.display = 'block';
+                btn.disabled = false; btn.textContent = 'Criar conta';
             }
         }
     </script>
